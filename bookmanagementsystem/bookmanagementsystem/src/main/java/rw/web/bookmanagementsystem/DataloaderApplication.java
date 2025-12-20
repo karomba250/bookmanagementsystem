@@ -4,6 +4,7 @@ import rw.web.bookmanagementsystem.module.*;
 import rw.web.bookmanagementsystem.repository.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDate;
 
@@ -20,6 +21,8 @@ public class DataloaderApplication implements CommandLineRunner {
     private final PersonRepository personRepository;
     private final BookRepository bookRepository;
     private final BookBorrowerRepository borrowRecordRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public DataloaderApplication(ProvinceRepository provinceRepository,
                                  DistrictRepository districtRepository,
@@ -30,7 +33,9 @@ public class DataloaderApplication implements CommandLineRunner {
                                  CategoryRepository categoryRepository,
                                  PersonRepository personRepository,
                                  BookRepository bookRepository,
-                                 BookBorrowerRepository bookBorrowerRepository) {
+                                 BookBorrowerRepository bookBorrowerRepository,
+                                 UserRepository userRepository,
+                                 PasswordEncoder passwordEncoder) {
         this.provinceRepository = provinceRepository;
         this.districtRepository = districtRepository;
         this.sectorRepository = sectorRepository;
@@ -41,69 +46,82 @@ public class DataloaderApplication implements CommandLineRunner {
         this.personRepository = personRepository;
         this.bookRepository = bookRepository;
         this.borrowRecordRepository = bookBorrowerRepository;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
-    public void run(String... args) throws Exception {
+    public void run(String... args) {
 
-        // -------------------------
-        // 1️⃣ Location Hierarchy
-        // -------------------------
-        Province province = new Province("Kigali City");
-        provinceRepository.save(province);
+        // 1️⃣ Locations
+        Province province = provinceRepository.findByName("Kigali City")
+                .orElseGet(() -> provinceRepository.save(new Province("Kigali City")));
 
-        District district = new District("Gasabo", province);
-        districtRepository.save(district);
+        District district = districtRepository.findByNameAndProvince("Gasabo", province)
+                .orElseGet(() -> districtRepository.save(new District("Gasabo", province)));
 
-        Sector sector = new Sector("Kimironko", district);
-        sectorRepository.save(sector);
+        Sector sector = sectorRepository.findByNameAndDistrict("Kimironko", district)
+                .orElseGet(() -> sectorRepository.save(new Sector("Kimironko", district)));
 
-        Cell cell = new Cell("Rukiri I", sector);
-        cellRepository.save(cell);
+        Cell cell = cellRepository.findByNameAndSector("Rukiri I", sector)
+                .orElseGet(() -> cellRepository.save(new Cell("Rukiri I", sector)));
 
-        Village village = new Village("Umucyo", cell);
-        villageRepository.save(village);
+        Village village = villageRepository.findByNameAndCell("Umucyo", cell)
+                .orElseGet(() -> villageRepository.save(new Village("Umucyo", cell)));
 
-        // -------------------------
-        // 2️⃣ Authors & Categories
-        // -------------------------
-        Author author = new Author("John Doe");
-        authorRepository.save(author);
+        // 2️⃣ Author & Category
+        Author author = authorRepository.findByName("John Doe")
+                .orElseGet(() -> authorRepository.save(new Author("John Doe")));
 
-        Category category = new Category("Programming");
-        categoryRepository.save(category);
+        Category category = categoryRepository.findByName("Programming")
+                .orElseGet(() -> categoryRepository.save(new Category("Programming")));
 
-        // -------------------------
-        // 3️⃣ Books
-        // -------------------------
-        Book book = new Book();
-        book.setTitle("Java Programming");
-        book.setAuthor(author);
-        book.setCategory(category);
-        book.setIsbn("ISBN123456");
-        book.setPublicationYear(2020);
-        book.setQuantity(5);
-        bookRepository.save(book);
+        // 3️⃣ Book
+        Book book = bookRepository.findByIsbn("ISBN123456")
+                .orElseGet(() -> {
+                    Book b = new Book();
+                    b.setTitle("Java Programming");
+                    b.setAuthor(author);
+                    b.setCategory(category);
+                    b.setIsbn("ISBN123456");
+                    b.setPublicationYear(2020);
+                    b.setQuantity(5);
+                    return bookRepository.save(b);
+                });
 
-        // -------------------------
-        // 4️⃣ Persons (Users)
-        // -------------------------
-        Person person = new Person();
-        person.setFullName("Alice Uwase");
-        person.setEmail("alice@example.com");
-        person.setPhoneNumber("0781234567");
-        person.setVillage(village);
-        personRepository.save(person);
+        // 4️⃣ Person
+        Person person = personRepository.findByEmail("alice@example.com")
+                .orElseGet(() -> {
+                    Person p = new Person();
+                    p.setFullName("Alice Uwase");
+                    p.setEmail("alice@example.com");
+                    p.setPhoneNumber("0781234567");
+                    p.setVillage(village);
+                    return personRepository.save(p);
+                });
 
-        // -------------------------
-        // 5️⃣ BorrowRecords
-        // -------------------------
-        BookBorrower borrowRecord = new BookBorrower();
-        borrowRecord.setPerson(person);
-        borrowRecord.setBook(book);
-        borrowRecord.setBorrowDate(LocalDate.now());
-        borrowRecord.setStatus("BORROWED");
-        borrowRecordRepository.save(borrowRecord);
+        // 5️⃣ BorrowRecord
+        boolean borrowExists = borrowRecordRepository.existsByPersonAndBook(person, book);
+        if (!borrowExists) {
+            BookBorrower borrowRecord = new BookBorrower();
+            borrowRecord.setPerson(person);
+            borrowRecord.setBook(book);
+            borrowRecord.setBorrowDate(LocalDate.now());
+            borrowRecord.setStatus("BORROWED");
+            borrowRecordRepository.save(borrowRecord);
+        }
+
+        // Create default admin user if none exist
+        if (userRepository.count() == 0) {
+            User admin = User.builder()
+                    .email("admin@example.com")
+                    .fullName("Default Admin")
+                    .password(passwordEncoder.encode("admin123"))
+                    .role(Role.ROLE_ADMIN)
+                    .build();
+            userRepository.save(admin);
+            System.out.println("✅ Default admin created: email=admin@example.com, password=admin123 (please change immediately)");
+        }
 
         System.out.println("✅ Sample data loaded successfully!");
     }

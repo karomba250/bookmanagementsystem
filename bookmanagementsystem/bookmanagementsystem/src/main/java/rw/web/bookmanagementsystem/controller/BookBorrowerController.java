@@ -8,7 +8,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
+    
 @RestController
+@CrossOrigin(origins = "http://192.168.137.83:5173")
 @RequestMapping("/bookborrowers")
 public class BookBorrowerController {
 
@@ -28,17 +31,20 @@ public class BookBorrowerController {
     }
 
     @PostMapping
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('ADMIN','LIBRARIAN','USER')")
     public BookBorrower createBookBorrower(@RequestBody BookBorrower borrower) {
         return bookBorrowerService.createBookBorrower(borrower);
     }
 
     @PutMapping("/{id}")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('ADMIN','LIBRARIAN')")
     public ResponseEntity<BookBorrower> updateBookBorrower(@PathVariable Long id, @RequestBody BookBorrower updated) {
         BookBorrower result = bookBorrowerService.updateBookBorrower(id, updated);
         return result != null ? ResponseEntity.ok(result) : ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")
+    @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteBookBorrower(@PathVariable Long id) {
         return bookBorrowerService.deleteBookBorrower(id)
                 ? ResponseEntity.noContent().build()

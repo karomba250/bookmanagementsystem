@@ -8,7 +8,10 @@ import rw.web.bookmanagementsystem.service.PersonService;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
+    
 @RestController
+@CrossOrigin(origins = "http://192.168.137.83:5173")
 @RequestMapping("/persons")
 public class PersonController {
 
@@ -20,6 +23,7 @@ public class PersonController {
 
     // ✅ Create new person
     @PostMapping
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('ADMIN','LIBRARIAN')")
     public ResponseEntity<Person> create(@RequestBody Person person) {
         if (person == null) {
             return ResponseEntity.badRequest().build();
@@ -51,6 +55,7 @@ public class PersonController {
 
     // ✅ Update person info
     @PutMapping("/{id}")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('ADMIN','LIBRARIAN')")
     public ResponseEntity<Person> update(@PathVariable Long id, @RequestBody Person updated) {
         if (id == null || updated == null) {
             return ResponseEntity.badRequest().build();
@@ -65,6 +70,7 @@ public class PersonController {
 
     // ✅ Delete a person
     @DeleteMapping("/{id}")
+    @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         if (id == null) {
             return ResponseEntity.badRequest().build();

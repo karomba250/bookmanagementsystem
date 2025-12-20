@@ -8,7 +8,10 @@ import rw.web.bookmanagementsystem.service.CategoryService;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
+    
 @RestController
+@CrossOrigin(origins = "http://192.168.137.83:5173")
 @RequestMapping("/categories")
 public class CategoryController {
 
@@ -41,6 +44,7 @@ public class CategoryController {
 
     // ✅ Create a new category
     @PostMapping
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('ADMIN','LIBRARIAN')")
     public ResponseEntity<Category> createCategory(@RequestBody Category category) {
         if (category == null) {
             return ResponseEntity.badRequest().build();
@@ -51,6 +55,7 @@ public class CategoryController {
 
     // ✅ Update category
     @PutMapping("/{id}")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('ADMIN','LIBRARIAN')")
     public ResponseEntity<Category> updateCategory(@PathVariable Long id, @RequestBody Category updated) {
         if (id == null || updated == null) {
             return ResponseEntity.badRequest().build();
@@ -65,6 +70,7 @@ public class CategoryController {
 
     // ✅ Delete category
     @DeleteMapping("/{id}")
+    @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteCategory(@PathVariable Long id) {
         if (id == null) {
             return ResponseEntity.badRequest().build();

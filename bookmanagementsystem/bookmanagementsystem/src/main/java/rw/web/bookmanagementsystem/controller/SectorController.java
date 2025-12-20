@@ -8,7 +8,10 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
+    
 @RestController
+@CrossOrigin(origins = "http://192.168.137.83:5173")
 @RequestMapping("/sectors")
 public class SectorController {
 
