@@ -35,6 +35,7 @@ C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagemen
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\repository\SectorRepository.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\controller\BookBorrowerController.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\repository\CellRepository.java
+C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\dto\BookBorrowerResponse.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\module\User.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\controller\DistrictController.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\repository\PersonProfileRepository.java

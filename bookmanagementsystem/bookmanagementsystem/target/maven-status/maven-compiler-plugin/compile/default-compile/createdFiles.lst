@@ -1,5 +1,6 @@
 rw\web\bookmanagementsystem\module\BookBorrower.class
 rw\web\bookmanagementsystem\module\Village.class
+rw\web\bookmanagementsystem\dto\BookBorrowerResponse.class
 rw\web\bookmanagementsystem\controller\SectorController.class
 rw\web\bookmanagementsystem\service\BookBorrowerService.class
 rw\web\bookmanagementsystem\module\District.class
