@@ -41,6 +41,7 @@ rw\web\bookmanagementsystem\repository\PersonProfileRepository.class
 rw\web\bookmanagementsystem\service\PersonService.class
 rw\web\bookmanagementsystem\DataloaderApplication.class
 rw\web\bookmanagementsystem\module\Book.class
+rw\web\bookmanagementsystem\dto\BookResponse.class
 rw\web\bookmanagementsystem\repository\SectorRepository.class
 rw\web\bookmanagementsystem\dto\UserResponse.class
 rw\web\bookmanagementsystem\repository\VillageRepository.class

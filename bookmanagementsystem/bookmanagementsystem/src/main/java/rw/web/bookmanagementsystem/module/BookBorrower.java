@@ -2,6 +2,8 @@ package rw.web.bookmanagementsystem.module;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 import java.time.LocalDate;
 
 @Entity
@@ -17,10 +19,12 @@ public class BookBorrower {
 
     @ManyToOne
     @JoinColumn(name = "person_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Person person;
 
     @ManyToOne
     @JoinColumn(name = "book_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Book book;
 
     private LocalDate borrowDate;

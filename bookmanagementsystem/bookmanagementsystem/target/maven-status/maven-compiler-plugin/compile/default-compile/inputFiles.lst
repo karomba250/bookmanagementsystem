@@ -27,6 +27,7 @@ C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagemen
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\module\Book.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\security\CustomUserDetails.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\service\PersonService.java
+C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\dto\BookResponse.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\module\Role.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\security\JwtUtil.java
 C:\Users\renovo\Documents\spring-boot-project\bookmanagementsystem\bookmanagementsystem\src\main\java\rw\web\bookmanagementsystem\service\CellService.java
